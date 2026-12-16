@@ -1,5 +1,11 @@
 # Food & Parcel Delivery
 
+## DevOps work (written by me)
+
+This project is made with the purpose of demonstration of my DevOps and Cloud Engineering Skills. 
+
+## The application (AI-assisted)
+
 A small microservices app for ordering food and sending parcels. A simulated
 courier moves every delivery from *placed* to *delivered*.
 
@@ -19,7 +25,7 @@ orders, parcels ──▶ RabbitMQ ──▶ tracking ──▶ RabbitMQ ──�
 
 Each service has its own PostgreSQL server.
 
-## Services
+### Services
 
 | Service | Language | Port | Start command | Required environment variables |
 |---|---|---|---|---|
@@ -38,7 +44,7 @@ Optional: `PORT` changes the port of any service, and `STEP_SECONDS`
 URL formats: `postgresql://user:password@host:5432/dbname`,
 `amqp://user:password@host:5672/`, `http://host:port`.
 
-## Run locally
+### Run locally
 
 Needs Docker (for PostgreSQL and RabbitMQ), Node 20+, Python 3 and Go.
 
@@ -49,7 +55,7 @@ Needs Docker (for PostgreSQL and RabbitMQ), Node 20+, Python 3 and Go.
 
 Local data is thrown away when the script stops. Logs are in `.run/`.
 
-## Useful to know when deploying
+### Useful to know when deploying
 
 - `GET /healthz`: the process is running. It does not check dependencies.
 - `GET /readyz`: the database and RabbitMQ are reachable, where used.
