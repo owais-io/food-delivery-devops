@@ -1,0 +1,4 @@
+*
+!package*.json
+!index.js
+!common.js
