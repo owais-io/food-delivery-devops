@@ -1,0 +1,22 @@
+server {
+    listen 8080;
+
+    root  /usr/share/nginx/html;
+    index index.html;
+
+    # The React app: send the file if it exists, otherwise index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # API calls: forward to the gateway, keeping the /api prefix
+    # (no path after ${GATEWAY_URL}, and no trailing slash in its value)
+    location /api/ {
+        proxy_pass ${GATEWAY_URL};
+
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
